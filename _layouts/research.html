@@ -7,10 +7,10 @@
   <meta name="description" content="{{ site.data.homepage.bio | escape }}">
   <link rel="canonical" href="https://songyue-guo.github.io/">
   <link rel="stylesheet" href="{{ '/assets/css/research.css' | relative_url }}?v=20261019-motion">
-  <link rel="stylesheet" href="{{ '/assets/css/paper-visuals.css' | relative_url }}?v=20261111-integrated">
+  <link rel="stylesheet" href="{{ '/assets/css/paper-visuals.css' | relative_url }}?v=20261127-federated">
   <script defer src="{{ '/assets/js/research.js' | relative_url }}?v=20261019-motion"></script>
-  <script defer src="{{ '/assets/js/paper-visuals.js' | relative_url }}?v=20261111-integrated"></script>
-  <script defer src="{{ '/assets/js/paper-figures.js' | relative_url }}?v=20261111-integrated"></script>
+  <script defer src="{{ '/assets/js/paper-visuals.js' | relative_url }}?v=20261127-federated"></script>
+  <script defer src="{{ '/assets/js/paper-figures.js' | relative_url }}?v=20261127-federated"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,11 +26,15 @@
   <div class="filters" hidden aria-label="Filter publications"></div><p class="filter-status sr-only" aria-live="polite"></p>
   <div class="publication-list">
   {% for paper in site.data.homepage.publications %}
-    <article class="paper{% if paper.animation == 'mega' or paper.animation == 'fqora' %} paper--animated{% endif %}" data-topic="{{ paper.topic | escape }}">
+    <article class="paper{% if paper.animation == 'mega' or paper.animation == 'fqora' or paper.animation == 'fedgr' or paper.animation == 'fedaim' %} paper--animated{% endif %}" data-topic="{{ paper.topic | escape }}">
       {% if paper.animation == 'mega' %}
         {% include paper-visuals/mega.html uid=forloop.index duration=paper.animation_duration %}
       {% elsif paper.animation == 'fqora' %}
         {% include paper-visuals/fqora.html uid=forloop.index duration=paper.animation_duration %}
+      {% elsif paper.animation == 'fedgr' %}
+        {% include paper-visuals/fedgr.html uid=forloop.index duration=paper.animation_duration %}
+      {% elsif paper.animation == 'fedaim' %}
+        {% include paper-visuals/fedaim.html uid=forloop.index duration=paper.animation_duration %}
       {% else %}
         <div class="paper-index"><span>{{ paper.short | escape }}</span><small>{{ paper.topic | escape }}</small></div>
       {% endif %}

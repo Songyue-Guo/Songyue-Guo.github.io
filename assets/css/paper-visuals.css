@@ -102,3 +102,11 @@
 }
 @media (prefers-reduced-motion: reduce) { .paper-figure-link img, .paper-figure-caption span { transition: none; transform: none !important; } }
 @media print { .paper-figure-caption, .paper-figure-dialog { display: none !important; } }
+
+/* Two-level federated learning storyboards share the existing player. */
+.fedgr-visual { background: radial-gradient(ellipse at 4% 5%, #e9f2ff 0%, transparent 65%), radial-gradient(ellipse at 100% 100%, #f6ebff 0%, transparent 60%), #fafbff; }
+.fedaim-visual { background: radial-gradient(ellipse at 0% 10%, #f0ebff 0%, transparent 60%), radial-gradient(ellipse at 100% 100%, #e3f7f2 0%, transparent 60%), #fafbff; }
+:root[data-theme=dark] .fedgr-visual { background: radial-gradient(ellipse at 0% 10%, #18314b 0%, transparent 65%), radial-gradient(ellipse at 100% 100%, #372944 0%, transparent 60%), #152234; }
+:root[data-theme=dark] .fedaim-visual { background: radial-gradient(ellipse at 0% 10%, #2d2649 0%, transparent 60%), radial-gradient(ellipse at 100% 100%, #153d37 0%, transparent 60%), #152234; }
+.fed-scene { opacity: 0; }
+.fed-scene--result { opacity: 1; }

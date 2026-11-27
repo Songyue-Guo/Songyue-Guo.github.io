@@ -94,3 +94,14 @@ Less Evidence, Better Answering: Gain-Aware Minimal Evidence Subset Selection fo
 FQora 动画与简化框架图按用户提供的 Figure 1 编写，展示 seller、arbiter、buyer、质量约束查询、价格锚点及 BPO 效用平衡。效用条只表示调整过程，不是实验数据，也不声称双方效用数值相等。简化框架图是可编辑 SVG，位于 `assets/images/papers/fqora-framework.svg`。
 
 FQora 动画位于 `_includes/paper-visuals/fqora.html`。两套动画共用 `assets/js/paper-visuals.js` 的暂停、重播、视野与减少动态效果设置；医学问答动画的四幕逻辑保持不变。
+
+## FedGR 与 FedAIM（2026-11-27）
+
+- 两篇论文均使用相同的图文布局和 8 秒播放控制。`animation` 分别填 `fedgr` 与 `fedaim`。
+- FedGR 的动画按“双重不均衡 → 客户端 unbalanced softmax → 服务器 gravitation regularizer → 总结”展开。动态图表示特征 / 参数学习，不表示修改或均衡原始数据。
+- FedGR 框架图来自用户指定的官方仓库： https://github.com/Guosy-wxy/FedGR/blob/main/images/framework.png 。该旧地址已重定向到 Songyue-Guo/FedGR；本地保存适合网页的 WebP 版本。
+- FedAIM 的论文入口已更正为 https://crad.ict.ac.cn/cn/article/doi/10.7544/issn1000-1239.202111090 ，替换原先错误的 Scholar 条目。
+- FedAIM 内容按期刊论文核对：EMD 衡量分布偏置并划分客户端，极偏与非极偏服务器分别处理，基于信息熵交互模型参数。动画和配套 SVG 是方法示意，没有把异常设备识别或未核实的贡献度评分写成论文功能。
+- 新组件位于 `_includes/paper-visuals/fedgr.html` 与 `_includes/paper-visuals/fedaim.html`。时间线共用 `assets/js/paper-visuals.js`，均可通过数据文件调整总时长。
+
+核对来源：FedGR 官方 README 与 Springer 论文摘要；FedAIM 期刊论文摘要与 2023 年第 60 卷第 6 期目录。FedAIM 官方 PDF： https://crad.ict.ac.cn/cn/article/pdf/preview/10.7544/issn1000-1239.202111090.pdf 。

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title desc">
+  <title id="title">FedAIM: distribution-aware grouping and adaptive parameter interaction</title>
+  <desc id="desc">Method schematic based on the paper: EMD measures client distribution bias. Clients are grouped into extremely biased and non-extremely biased server branches. Information entropy guides parameter interaction and global aggregation. Bars illustrate different local distributions and are not experimental measurements.</desc>
+  <defs>
+    <marker id="arrow-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7" fill="none" stroke="#3982d9" stroke-width="1.3"/></marker>
+    <marker id="arrow-purple" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7" fill="none" stroke="#8360ce" stroke-width="1.3"/></marker>
+    <marker id="arrow-green" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7" fill="none" stroke="#229e82" stroke-width="1.3"/></marker>
+  </defs>
+  <rect width="960" height="360" rx="16" fill="#fff"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" fill="#24324a">
+    <text x="26" y="32" font-size="20" font-weight="700">FedAIM</text><text x="122" y="32" font-size="15" fill="#66748a">Mixed distributions → adaptive interaction</text>
+    <rect x="26" y="65" width="176" height="236" rx="12" fill="#f5f7fc" stroke="#dce4ee"/>
+    <text x="114" y="90" font-size="16" font-weight="600" text-anchor="middle">LOCAL CLIENTS</text>
+    <g fill="#8360ce"><rect x="48" y="118" width="14" height="29" rx="3"/><rect x="69" y="116" width="14" height="31" rx="3"/><rect x="90" y="119" width="14" height="28" rx="3"/></g>
+    <text x="125" y="138" font-size="15" fill="#66748a">IID</text>
+    <g fill="#3982d9"><rect x="48" y="165" width="14" height="43" rx="3"/><rect x="69" y="197" width="14" height="11" rx="3"/><rect x="90" y="204" width="14" height="4" rx="2"/></g>
+    <text x="119" y="197" font-size="14" fill="#66748a">Non-IID</text>
+    <g fill="#229e82"><rect x="48" y="260" width="14" height="8" rx="3"/><rect x="69" y="228" width="14" height="40" rx="3"/><rect x="90" y="253" width="14" height="15" rx="3"/></g>
+    <text x="119" y="258" font-size="14" fill="#66748a">Non-IID</text>
+    <path d="M204 183H242" fill="none" stroke="#3982d9" stroke-width="2" marker-end="url(#arrow-blue)"/>
+    <rect x="249" y="127" width="138" height="113" rx="12" fill="#e6f1ff" stroke="#3982d9"/>
+    <text x="318" y="162" font-size="26" font-weight="700" fill="#3982d9" text-anchor="middle">EMD</text>
+    <text x="318" y="188" font-size="15" text-anchor="middle">Distribution bias</text>
+    <text x="318" y="212" font-size="14" fill="#66748a" text-anchor="middle">measure &amp; group</text>
+    <path d="M389 183H419V107H445" fill="none" stroke="#8360ce" stroke-width="2" marker-end="url(#arrow-purple)"/>
+    <path d="M419 183V260H445" fill="none" stroke="#229e82" stroke-width="2" marker-end="url(#arrow-green)"/>
+    <rect x="454" y="65" width="224" height="84" rx="12" fill="#f0e9ff" stroke="#8360ce"/>
+    <text x="566" y="100" font-size="18" fill="#8360ce" font-weight="600" text-anchor="middle">Extremely biased</text>
+    <text x="566" y="126" font-size="16" text-anchor="middle">server branch</text>
+    <rect x="454" y="218" width="224" height="84" rx="12" fill="#def5ed" stroke="#229e82"/>
+    <text x="566" y="253" font-size="18" fill="#229e82" font-weight="600" text-anchor="middle">Non-extremely biased</text>
+    <text x="566" y="279" font-size="16" text-anchor="middle">server branch</text>
+    <path d="M494 154V211" fill="none" stroke="#8360ce" stroke-width="2" marker-end="url(#arrow-purple)"/>
+    <path d="M641 211V154" fill="none" stroke="#229e82" stroke-width="2" marker-end="url(#arrow-green)"/>
+    <text x="566" y="178" font-size="14" fill="#66748a" text-anchor="middle">Information entropy</text>
+    <text x="566" y="198" font-size="14" fill="#66748a" text-anchor="middle">parameter interaction</text>
+    <path d="M681 107H725V183H760" fill="none" stroke="#8360ce" stroke-width="2" marker-end="url(#arrow-purple)"/>
+    <path d="M681 260H725V183" fill="none" stroke="#229e82" stroke-width="2"/>
+    <rect x="770" y="131" width="164" height="105" rx="12" fill="#e6f1ff" stroke="#3982d9"/>
+    <text x="852" y="165" font-size="19" font-weight="600" fill="#3982d9" text-anchor="middle">Global model</text>
+    <text x="852" y="193" font-size="15" text-anchor="middle">Parameter</text><text x="852" y="215" font-size="15" text-anchor="middle">aggregation</text>
+    <text x="480" y="339" text-anchor="middle" font-size="14" fill="#66748a">Data stays local · Model parameters connect the learning branches · Method schematic</text>
+  </g>
+</svg>

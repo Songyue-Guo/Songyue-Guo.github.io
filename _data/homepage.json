@@ -132,9 +132,9 @@
       "short": "FedGR",
       "venue": "DASFAA 2023",
       "topic": "Federated learning",
-      "title": "Federated Learning with Gravitation Regulation for Double Imbalance Distribution",
+      "title": "FedGR: Federated Learning with Gravitation Regulation for Double Imbalance Distribution",
       "authors": "Songyue Guo, Xu Yang, Jiyuan Feng, Ye Ding, Wei Wang, Yunqing Feng, Qing Liao",
-      "summary": "Gravitation-based regulation addresses quantity and label imbalance across federated clients.",
+      "summary": "Two complementary mechanisms address class-count imbalance within clients and label imbalance across clients.",
       "links": [
         {
           "label": "Paper",
@@ -144,21 +144,59 @@
           "label": "Code",
           "url": "https://github.com/Songyue-Guo/FedGR"
         }
-      ]
+      ],
+      "highlights": [
+        {
+          "label": "Within each client",
+          "text": "Unbalanced softmax adjusts attractive and repulsive forces to learn from uneven class counts."
+        },
+        {
+          "label": "Across clients",
+          "text": "A server-side gravitation regularizer coordinates class parameters across clients with different label distributions."
+        }
+      ],
+      "animation": "fedgr",
+      "animation_duration": 8000,
+      "figure": {
+        "src": "/assets/images/papers/fedgr-framework.webp",
+        "alt": "Original FedGR framework: clients learn with unbalanced softmax; the server applies gravitation regulation to coordinate class parameters across clients.",
+        "width": 2400,
+        "height": 1329,
+        "label": "Explore the framework"
+      }
     },
     {
       "short": "FedAIM",
-      "venue": "Journal of Computer Research and Development",
+      "venue": "Journal of Computer Research and Development · 2023",
       "topic": "Federated learning",
       "title": "Federated Adaptive Interaction Model for Mixed Distribution Data",
       "authors": "Songyue Guo, Yangqian Wang, Siyuan Bai, Yongheng Liu, Jun Zhou, Mengge Wang, Qing Liao",
-      "summary": "Adaptive interaction between models trained on differently distributed data.",
+      "summary": "Adaptive interaction for mixed IID and Non-IID data, with learning tailored to different degrees of client bias.",
       "links": [
         {
-          "label": "Publication",
-          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=zh-CN&user=DhtAFkwAAAAJ&citation_for_view=DhtAFkwAAAAJ:ALROH1vI_8AC"
+          "label": "Paper",
+          "url": "https://crad.ict.ac.cn/cn/article/doi/10.7544/issn1000-1239.202111090"
         }
-      ]
+      ],
+      "highlights": [
+        {
+          "label": "Measure and separate distribution bias",
+          "text": "EMD groups clients into extremely biased and non-extremely biased server branches."
+        },
+        {
+          "label": "Coordinate through information entropy",
+          "text": "Entropy-guided model-parameter interaction connects the two branches and supports global aggregation."
+        }
+      ],
+      "animation": "fedaim",
+      "animation_duration": 8000,
+      "figure": {
+        "src": "/assets/images/papers/fedaim-framework.svg",
+        "alt": "FedAIM schematic: EMD measures client distribution bias, two server branches learn from different bias groups, and information-entropy-based parameter interaction supports global aggregation.",
+        "width": 960,
+        "height": 360,
+        "label": "Explore the interaction"
+      }
     }
   ],
   "education": [

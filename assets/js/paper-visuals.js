@@ -7,8 +7,9 @@
 
   document.querySelectorAll('[data-paper-animation]').forEach(card => {
     const kind = card.dataset.paperAnimation;
-    if (kind !== 'mega' && kind !== 'fqora') return;
-    const animationName = kind === 'fqora' ? ' FQora market animation' : ' evidence-selection animation';
+    const animationNames = { mega: ' evidence-selection animation', fqora: ' FQora market animation', fedgr: ' FedGR animation', fedaim: ' FedAIM animation' };
+    if (!Object.hasOwn(animationNames, kind)) return;
+    const animationName = animationNames[kind];
     const button = card.querySelector('.mega-play');
     const label = card.querySelector('[data-play-label]');
     const icon = card.querySelector('.mega-play-icon');
@@ -62,7 +63,70 @@
       stop(); seen = true;
       try {
 
-        if (kind === 'fqora') {
+
+        if (kind === 'fedgr' || kind === 'fedaim') {
+          // Four scenes share the same eight-second pacing. The final diagram is also the no-motion fallback.
+          const gr = kind === 'fedgr';
+          const scenes = gr ? ['gr-scene-data','gr-scene-local','gr-scene-server','gr-scene-result']
+                            : ['aim-scene-data','aim-scene-route','aim-scene-interact','aim-scene-result'];
+          opacity(scenes[0], [[0,1],[.215,1],[.24,0],[1,0]]);
+          opacity(scenes[1], [[0,0],[.24,0],[.265,1],[.535,1],[.56,0],[1,0]]);
+          opacity(scenes[2], [[0,0],[.56,0],[.585,1],[.815,1],[.84,0],[1,0]]);
+          opacity(scenes[3], [[0,0],[.84,0],[.865,1],[1,1]]);
+          const move = (name, from, to, start, end) => track(name, [
+            {offset:0,transform:from},
+            {offset:start,transform:from,easing:'cubic-bezier(.22,.68,.35,1)'},
+            {offset:end,transform:to},
+            {offset:1,transform:to}
+          ]);
+          const travel = (name, dx, dy, start, end) => track(name, [
+            {offset:0,opacity:0,transform:'translate(0,0)'},
+            {offset:start,opacity:0,transform:'translate(0,0)'},
+            {offset:start+.012,opacity:1,transform:'translate(0,0)'},
+            {offset:end-.015,opacity:1,transform:'translate('+dx+'px,'+dy+'px)'},
+            {offset:end,opacity:0,transform:'translate('+dx+'px,'+dy+'px)'},
+            {offset:1,opacity:0,transform:'translate('+dx+'px,'+dy+'px)'}
+          ]);
+          if (gr) {
+            for (let i=0;i<3;i++) appear('gr-client-'+i, .012+i*.035, 10);
+            appear('gr-levels', .115, 5);
+            appear('gr-forces', .28, 0);
+            // Features move in representation space; the imbalanced data counts remain unchanged.
+            for (let i=0;i<4;i++) {
+              move('gr-attract-'+i, 'translate('+(24+i*6)+'px,'+(i%2?12:-12)+'px)', 'translate(0,0)', .29+i*.012, .46+i*.014);
+              move('gr-repel-'+i, 'translate('+(-38-i*4)+'px,'+(i%2?-9:9)+'px)', 'translate(0,0)', .31+i*.012, .48+i*.01);
+            }
+            for (let i=0;i<3;i++) travel('gr-update-'+i, 80-i*80, -25, .59+i*.022, .69+i*.022);
+            move('gr-server-purple','translate(14px,0) scale(1.25)','translate(0,0) scale(1)',.63,.77);
+            move('gr-server-green','translate(-14px,0) scale(1.25)','translate(0,0) scale(1)',.65,.79);
+            appear('gr-regularizer', .68, 0);
+            appear('gr-result-local', .845, 5); appear('gr-result-global', .86, 5); appear('gr-result-line', .89, 3);
+          } else {
+            for (let i=0;i<4;i++) appear('aim-client-'+i, .008+i*.025, 8);
+            appear('aim-drift', .12, 0);
+            move('aim-drift','scale(.45)','scale(1)',.13,.21);
+            appear('aim-emd', .245, 5);
+            appear('aim-extreme', .29, 6); appear('aim-nonextreme', .325, 6);
+            // Follow the drawn routing paths into two bias-specific server branches.
+            const route = (name, y, start) => track(name, [
+              {offset:0,opacity:0,transform:'translate(0,0)'},
+              {offset:start,opacity:0,transform:'translate(0,0)'},
+              {offset:start+.01,opacity:1,transform:'translate(0,0)'},
+              {offset:start+.04,opacity:1,transform:'translate(30px,0)'},
+              {offset:start+.08,opacity:1,transform:'translate(30px,'+y+'px)'},
+              {offset:start+.115,opacity:1,transform:'translate(57px,'+y+'px)'},
+              {offset:start+.125,opacity:0,transform:'translate(57px,'+y+'px)'},
+              {offset:1,opacity:0,transform:'translate(57px,'+y+'px)'}
+            ]);
+            route('aim-route-high', -37, .325); route('aim-route-low', 36, .365);
+            appear('aim-server-left', .565, 5); appear('aim-server-right', .58, 5);
+            appear('aim-entropy', .60, 0);
+            travel('aim-exchange-right', 54, 0, .62, .705);
+            travel('aim-exchange-left', -54, 0, .685, .77);
+            appear('aim-global', .735, 7);
+            appear('aim-result-emd', .845, 4); appear('aim-result-branches', .86, 4); appear('aim-result-interact', .89, 4);
+          }
+        } else if (kind === 'fqora') {
           // One persistent market; information, prices and utilities change over eight seconds.
           appear('fq-seller', .01, 7); appear('fq-buyer', .04, 7); appear('fq-arbiter', .10, 5);
           opacity('fq-phase-query', [[0,1],[.21,1],[.24,0],[1,0]]);
