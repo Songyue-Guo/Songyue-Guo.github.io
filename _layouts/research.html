@@ -56,7 +56,7 @@
       <div class="paper-content">
         <p class="venue">{{ paper.venue | escape }}</p>
         <h3>{{ paper.title | escape }}</h3>
-        {% if paper.authors != "" %}<p class="authors">{% include linked-people.html text=paper.authors %}</p>{% endif %}
+        {% if paper.authors != "" %}<p class="authors">{% include linked-people.html text=paper.authors bold_name=site.data.homepage.name %}</p>{% endif %}
         {% if paper.author_note %}<p class="author-note">{{ paper.author_note | escape }}</p>{% endif %}
         <p class="summary">{{ paper.summary | escape }}</p>
         {% if paper.highlights.size > 0 or paper.figure %}
