@@ -105,3 +105,10 @@ FQora 动画位于 `_includes/paper-visuals/fqora.html`。两套动画共用 `as
 - 新组件位于 `_includes/paper-visuals/fedgr.html` 与 `_includes/paper-visuals/fedaim.html`。时间线共用 `assets/js/paper-visuals.js`，均可通过数据文件调整总时长。
 
 核对来源：FedGR 官方 README 与 Springer 论文摘要；FedAIM 期刊论文摘要与 2023 年第 60 卷第 6 期目录。FedAIM 官方 PDF： https://crad.ict.ac.cn/cn/article/pdf/preview/10.7544/issn1000-1239.202111090.pdf 。
+
+## Tarot-SAM3
+
+- 录用消息按 2026 年归档，会议为 ICLR 2027。作者列表中前四位姓名后的星号表示共同一作，说明文字由 `author_note` 提供。
+- News 使用 `url: "#tarot-sam3"` 跳到对应论文。该值去掉 `#` 后要与论文的 `id` 一致。`link_label` 可单独设置跳转文字。若筛选条件隐藏了这篇论文，点击时会恢复全部论文。
+- `animation: "tarot"` 使用 `_includes/paper-visuals/tarot.html`，由现有播放器控制。8 秒示例从“什么装着咖啡？”推断杯子，展示候选掩码、正负点修正和最终选区。动画和 `assets/images/papers/tarot-sam3.svg` 均为说明原理绘制的示意图。
+- [方法与公开代码](https://github.com/weimingz996/Tarot-SAM3_Code)目前仅发布了候选掩码生成模块。[论文预印本](https://arxiv.org/abs/2604.07916)与 [OpenReview 条目](https://openreview.net/forum?id=3vGg3lBGz0)分别对应预印本和会议版本。

@@ -125,6 +125,14 @@
       filters.append(button);
     });
     filters.hidden = papers.length < 2;
+    // Reveal a filtered-out publication before the browser follows a News link.
+    document.querySelectorAll('#news a[href^="#"]').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        const paper = document.getElementById(link.hash.slice(1));
+        if (paper?.hidden && papers.includes(paper)) filters.firstElementChild.click();
+      });
+    });
   }
 
   // Passive scrolling with one frame update, without a polling loop.

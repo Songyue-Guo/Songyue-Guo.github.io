@@ -1,0 +1,123 @@
+{% assign v = include.uid | prepend: 'tarot-' %}
+<figure class="paper-visual mega-visual tarot-visual" data-paper-animation="tarot" data-duration="{{ include.duration | default: 8000 | escape }}">
+  <div class="mega-heading">
+    <span class="mega-name">Tarot-SAM3<span class="mega-spark" aria-hidden="true">✦</span></span>
+    <span class="mega-kicker">METHOD IN MOTION</span>
+  </div>
+  <svg class="mega-canvas" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 268" role="img" aria-labelledby="{{ v }}-title {{ v }}-desc">
+    <title id="{{ v }}-title">Which object holds the coffee?</title>
+    <desc id="{{ v }}-desc">An illustrative example of Tarot-SAM3. Text and box prompts locate the mug. Where candidate masks disagree, a positive point restores the handle and a negative point removes the saucer.</desc>
+    <defs>
+      <linearGradient id="{{ v }}-wall" x2="1" y2="1">
+        <stop stop-color="#d6e9e6"/><stop offset="1" stop-color="#fff0cf"/>
+      </linearGradient>
+      <linearGradient id="{{ v }}-ceramic">
+        <stop stop-color="#cc613b"/><stop offset=".25" stop-color="#ffb270"/>
+        <stop offset=".65" stop-color="#ef844d"/><stop offset="1" stop-color="#b44e32"/>
+      </linearGradient>
+      <clipPath id="{{ v }}-frame"><rect x="18" y="49" width="324" height="153" rx="12"/></clipPath>
+      <ellipse id="{{ v }}-plate" cx="167" cy="164" rx="91" ry="23"/>
+      <path id="{{ v }}-body" d="M114 98a53 17 0 1 1 106 0l-5 48c-2 32-91 32-96 0Z"/>
+      <path id="{{ v }}-handle" fill-rule="evenodd" d="M218 108C268 91 265 152 214 152l1-11c33-1 38-32 2-21Z"/>
+      <path id="{{ v }}-mask" fill-rule="evenodd" d="M114 98a53 17 0 1 1 106 0l-1 10C268 91 265 152 214 152c-12 25-90 24-95-6ZM218 120l-2 21c32-1 37-32 2-21Z"/>
+    </defs>
+
+    <text x="20" y="31" font-size="17" font-weight="650" fill="currentColor">What holds the coffee?</text>
+    <g data-track="target">
+      <path d="M230 25h27m-5-5 5 5-5 5" fill="none" stroke="var(--mv-muted)" stroke-width="1.5"/>
+      <rect x="267" y="12" width="73" height="26" rx="13" fill="var(--mv-purple-soft)"/>
+      <text x="303.5" y="29" font-size="14" text-anchor="middle" font-weight="650" fill="var(--mv-purple)">mug</text>
+    </g>
+
+    <g clip-path="url(#{{ v }}-frame)">
+      <!-- The scene stays fixed so changes to the selected pixels are easy to follow. -->
+      <rect x="18" y="49" width="324" height="153" fill="url(#{{ v }}-wall)"/>
+      <path d="M18 121H342V202H18Z" fill="#ecd6b8"/>
+      <path d="M140 49H206L70 202H4ZM225 49H320L184 202H89Z" fill="#fff8de" opacity=".5"/>
+      <path d="M250 121H342V210H165Z" fill="#a47858" opacity=".09"/>
+      <g fill="#518b77">
+        <path d="M50 102Q22 100 19 72Q48 74 50 102M51 99Q44 69 64 55Q74 85 51 99"/>
+        <path d="M48 102Q55 79 84 79Q78 102 48 102M48 98Q28 89 32 56Q57 64 48 98" fill="#337362"/>
+        <path d="M49 103Q48 83 70 85Q67 101 49 103" fill="#81aa6e"/>
+      </g>
+      <ellipse cx="42" cy="135" rx="34" ry="6" fill="#86654d" opacity=".15"/>
+      <path d="M26 97H73L67 131Q50 139 32 131Z" fill="#fffaf0"/>
+      <path d="M53 98H73L67 131Q60 135 53 134Z" fill="#e0dcd0"/>
+      <path d="M28 106H71" stroke="#769699" stroke-width="3"/>
+      <g transform="rotate(-18 310 165)">
+        <rect x="277" y="136" width="94" height="76" rx="4" fill="#415c73"/>
+        <rect x="277" y="131" width="94" height="76" rx="4" fill="#fff4dd"/>
+        <rect x="274" y="126" width="94" height="76" rx="4" fill="#568898"/>
+        <path d="M284 126V202M295 142H325M295 149H313" stroke="#b9d5cd" stroke-width="2"/>
+      </g>
+      <ellipse cx="154" cy="171" rx="98" ry="23" fill="#97634a" opacity=".2"/>
+      <use href="#{{ v }}-plate" y="5" fill="#bda98d"/>
+      <use href="#{{ v }}-plate" fill="#fffaf0" stroke="#faf1e4" stroke-width="2"/>
+      <ellipse cx="167" cy="164" rx="71" ry="16" fill="#eee2ce" stroke="#d6c4a9"/>
+      <ellipse cx="155" cy="160" rx="57" ry="14" fill="#9e6c53" opacity=".3"/>
+      <use href="#{{ v }}-handle" fill="url(#{{ v }}-ceramic)"/>
+      <use href="#{{ v }}-body" fill="url(#{{ v }}-ceramic)"/>
+      <path d="M125 116l3 26q1 9 9 12" fill="none" stroke="#ffd4a0" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+      <ellipse cx="167" cy="98" rx="52" ry="16" fill="#ffe0b4" stroke="#fff2d2" stroke-width="2"/>
+      <ellipse cx="167" cy="100" rx="48" ry="12" fill="#884527"/>
+      <ellipse cx="167" cy="101" rx="45" ry="10.5" fill="#b76b38"/>
+      <path d="M167 108c-3-4-27-7-20-12q8-4 20 2 12-6 20-2c7 5-17 8-20 12" fill="#ffebc6"/>
+      <path d="M155 98q12 6 24 0-12 11-24 0" fill="#d79356"/>
+
+      <g data-track="box" class="mega-scene">
+        <rect x="106" y="74" width="154" height="101" rx="5" fill="none" stroke="#473498" stroke-dasharray="5 4" stroke-width="1.6"/>
+        <path d="M106 89V74h15m124 0h15v15m0 71v15h-15m-124 0h-15v-15" fill="none" stroke="#473498" stroke-width="3"/>
+      </g>
+      <g data-track="extra" class="mega-scene">
+        <use href="#{{ v }}-plate" fill="#d94364" fill-opacity=".45" stroke="#ae2149" stroke-width="2"/>
+      </g>
+      <use data-track="candidate" class="mega-scene" href="#{{ v }}-body" fill="#7150ef" fill-opacity=".57" stroke="#5130ae" stroke-width="2.5"/>
+      <use data-track="missing" class="mega-scene" href="#{{ v }}-handle" fill="#4bc6ac" stroke="#005d51" stroke-width="2" stroke-dasharray="3 2"/>
+
+      <g data-track="points" class="mega-scene" text-anchor="middle" font-size="12" font-weight="650">
+        <path d="M247 123l27-27h13" fill="none" stroke="#006055" stroke-width="1.8"/>
+        <rect x="273" y="82" width="57" height="25" rx="7" fill="#006055"/>
+        <text x="301" y="99" fill="white">Add</text>
+        <path d="M95 165H76" stroke="#a62047" stroke-width="1.8"/>
+        <rect x="25" y="152" width="60" height="25" rx="7" fill="#a62047"/>
+        <text x="55" y="169" fill="white">Remove</text>
+        <g data-track="include">
+          <circle cx="247" cy="123" r="10" fill="#006055" stroke="white" stroke-width="2"/>
+          <path d="M242 123h10m-5-5v10" stroke="white" stroke-width="2.4"/>
+        </g>
+        <g data-track="exclude">
+          <circle cx="100" cy="165" r="10" fill="#a62047" stroke="white" stroke-width="2"/>
+          <path d="M95 165h10" stroke="white" stroke-width="2.4"/>
+        </g>
+      </g>
+      <g data-track="mask">
+        <use href="#{{ v }}-mask" fill="#06bb98" fill-opacity=".72" stroke="white" stroke-width="5"/>
+        <use href="#{{ v }}-mask" fill="none" stroke="#005951" stroke-width="2.2"/>
+      </g>
+    </g>
+
+    <g font-size="16" font-weight="650" fill="currentColor">
+      <g class="mega-scene" data-track="infer">
+        <text x="20" y="229">01 · Interpret the question</text>
+        <text x="20" y="249" class="tarot-detail">The question implies a mug without naming it.</text>
+      </g>
+      <g class="mega-scene" data-track="compare">
+        <text x="20" y="229">02 · Compare SAM3 masks</text>
+        <text x="20" y="249" class="tarot-detail">Text and box prompts give different outlines.</text>
+      </g>
+      <g class="mega-scene" data-track="correct">
+        <text x="20" y="229">03 · Guide SAM3 with points</text>
+        <text x="20" y="249" class="tarot-detail">Add the missing handle and exclude the saucer.</text>
+      </g>
+      <g data-track="result">
+        <text x="20" y="229">04 · Refined mask</text>
+        <text x="20" y="249" class="tarot-detail">The mask covers the entire mug, handle included.</text>
+      </g>
+    </g>
+  </svg>
+  <div class="mega-controls">
+    <span class="mega-caption">Illustrative segmentation example</span>
+    <button type="button" class="mega-play" hidden aria-label="Play Tarot-SAM3 animation"><span class="mega-play-icon" aria-hidden="true">↻</span><span data-play-label>Replay</span></button>
+  </div>
+  <div class="mega-progress" aria-hidden="true"><span data-track="progress"></span></div>
+</figure>

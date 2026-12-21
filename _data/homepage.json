@@ -40,6 +40,12 @@
   "news": [
     {
       "date": "2026",
+      "text": "🎉 Tarot-SAM3 was accepted to ICLR! I’m a co-first author.",
+      "url": "#tarot-sam3",
+      "link_label": "See how it works"
+    },
+    {
+      "date": "2026",
       "text": "Less Evidence, Better Answering has been accepted to NeurIPS 2026.",
       "url": "https://neurips.cc/virtual/2026/loc/sydney/poster/152857"
     },
@@ -58,6 +64,49 @@
     }
   ],
   "publications": [
+    {
+      "id": "tarot-sam3",
+      "short": "Tarot-SAM3",
+      "venue": "ICLR 2027 · Co-first author",
+      "topic": "Image segmentation",
+      "title": "Tarot-SAM3: Training-free SAM3 for Any Referring Expression Segmentation",
+      "authors": "Weiming Zhang*, Dingwen Xiao*, Songyue Guo*, Guangyu Xiang*, Shiqi Wen, Minwei Zhao, Lei Chen, Lin Wang",
+      "author_note": "* Co-first authors (equal contribution).",
+      "summary": "Tarot-SAM3 outlines objects from direct descriptions or indirect clues without task-specific training.",
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2604.07916"
+        },
+        {
+          "label": "OpenReview",
+          "url": "https://openreview.net/forum?id=3vGg3lBGz0"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/weimingz996/Tarot-SAM3_Code"
+        }
+      ],
+      "animation": "tarot",
+      "animation_duration": 8000,
+      "highlights": [
+        {
+          "label": "Find the object",
+          "text": "A vision-language model turns the request into text and box prompts. SAM3 proposes a mask for each prompt."
+        },
+        {
+          "label": "Refine the mask",
+          "text": "DINOv3 features guide point prompts. Where masks disagree, the model checks which regions to add or remove."
+        }
+      ],
+      "figure": {
+        "src": "/assets/images/papers/tarot-sam3.svg",
+        "alt": "Illustration of mask refinement. A positive point recovers the mug handle and a negative point excludes the saucer.",
+        "width": 960,
+        "height": 440,
+        "label": "Compare the masks"
+      }
+    },
     {
       "short": "Less Evidence, Better Answering",
       "venue": "NeurIPS 2026",

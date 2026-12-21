@@ -7,7 +7,7 @@
 
   document.querySelectorAll('[data-paper-animation]').forEach(card => {
     const kind = card.dataset.paperAnimation;
-    const animationNames = { mega: ' evidence-selection animation', fqora: ' FQora market animation', fedgr: ' FedGR animation', fedaim: ' FedAIM animation' };
+    const animationNames = { tarot: ' Tarot-SAM3 animation', mega: ' evidence-selection animation', fqora: ' FQora market animation', fedgr: ' FedGR animation', fedaim: ' FedAIM animation' };
     if (!Object.hasOwn(animationNames, kind)) return;
     const animationName = animationNames[kind];
     const button = card.querySelector('.mega-play');
@@ -64,7 +64,32 @@
       try {
 
 
-        if (kind === 'fedgr' || kind === 'fedaim') {
+        if (kind === 'tarot') {
+          // Keep the same scene throughout. The unanimated SVG shows the final mask.
+          opacity('infer', [[0,1],[.21,1],[.24,0],[1,0]]);
+          opacity('compare', [[0,0],[.23,0],[.26,1],[.46,1],[.49,0],[1,0]]);
+          opacity('correct', [[0,0],[.48,0],[.51,1],[.76,1],[.79,0],[1,0]]);
+          opacity('result', [[0,0],[.78,0],[.81,1],[1,1]]);
+          appear('target', .1, 5);
+          opacity('box', [[0,0],[.23,0],[.29,1],[.43,1],[.49,0],[1,0]]);
+          opacity('candidate', [[0,0],[.28,0],[.34,1],[.71,1],[.79,0],[1,0]]);
+          opacity('extra', [[0,0],[.36,0],[.42,1],[.68,1],[.76,0],[1,0]]);
+          opacity('missing', [[0,0],[.45,0],[.51,1],[.71,1],[.79,0],[1,0]]);
+          opacity('points', [[0,0],[.49,0],[.54,1],[.7,1],[.77,0],[1,0]]);
+          ['include','exclude'].forEach((point, i) => {
+            const at = .5 + i * .09;
+            track(point, [
+              {offset:0, transform:'scale(0)'}, {offset:at, transform:'scale(0)'},
+              {offset:at+.04, transform:'scale(1.3)'}, {offset:at+.07, transform:'scale(1)'},
+              {offset:1, transform:'scale(1)'}
+            ]);
+          });
+          track('mask', [
+            {offset:0, clipPath:'inset(0 100% 0 0)'},
+            {offset:.74, clipPath:'inset(0 100% 0 0)'},
+            {offset:.86, clipPath:'inset(-4px)'}, {offset:1, clipPath:'inset(-4px)'}
+          ]);
+        } else if (kind === 'fedgr' || kind === 'fedaim') {
           // Four scenes share the same eight-second pacing. The final diagram is also the no-motion fallback.
           const gr = kind === 'fedgr';
           const scenes = gr ? ['gr-scene-data','gr-scene-local','gr-scene-server','gr-scene-result']
@@ -248,6 +273,19 @@
         startTimer = setTimeout(() => { startTimer=0; if(inView && !document.hidden) play(); }, 650);
       }
     };
+    const paper = card.closest('.paper');
+    if (paper.id) {
+      document.querySelectorAll('#news a[href^="#"]').forEach(link => {
+        if (link.hash !== '#' + paper.id) return;
+        link.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          if (userPaused || motion.matches) return;
+          stop();
+          seen = false;
+          syncVisibility();
+        });
+      });
+    }
     button.addEventListener('click', () => {
       if (state === 'playing') pause(true);
       else if (state === 'paused') resume(true);

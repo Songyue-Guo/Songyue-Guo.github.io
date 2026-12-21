@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="title desc">
+  <title id="title">Tarot-SAM3 mask refinement</title>
+  <desc id="desc">Two possible errors and the refined mug mask. A positive point adds the missing handle. A negative point removes the saucer. This is a schematic example.</desc>
+  <defs>
+    <g id="body">
+      <path d="M-88-48C-88-84 66-84 66-48L59 29C53 73-76 73-81 29Z"/>
+    </g>
+    <path id="handle" fill-rule="evenodd" d="M61-35C131-55 127 36 55 36L56 18C100 15 105-28 60-16Z"/>
+    <ellipse id="saucer" cx="-11" cy="52" rx="118" ry="30"/>
+    <g id="mug"><use href="#handle"/><use href="#body"/></g>
+    <g id="edge" stroke="#727f99" stroke-width="3" fill="none" stroke-dasharray="7 6">
+      <use href="#saucer"/>
+    </g>
+  </defs>
+  <g font-family="Arial, sans-serif" fill="#23364a" text-anchor="middle">
+    <g font-size="29" font-weight="bold">
+      <text x="160" y="53">Missing handle</text>
+      <text x="480" y="53">Extra saucer</text>
+      <text x="800" y="53">Refined mask</text>
+    </g>
+    <rect x="16" y="80" width="288" height="240" rx="22" fill="#ece8fa"/>
+    <rect x="336" y="80" width="288" height="240" rx="22" fill="#ece8fa"/>
+    <rect x="656" y="80" width="288" height="240" rx="22" fill="#d7f4ec"/>
+    <g transform="translate(166 193)">
+      <use href="#edge"/>
+      <use href="#handle" fill="none" stroke="#047262" stroke-dasharray="6 4" stroke-width="3"/>
+      <use href="#body" fill="#7753bb"/>
+      <circle cx="101" cy="-9" r="22" fill="#007563" stroke="white" stroke-width="4"/>
+      <path d="M90-9h22m-11-11V2" stroke="white" stroke-width="5"/>
+    </g>
+    <g transform="translate(488 193)">
+      <use href="#saucer" fill="#cf4967"/>
+      <use href="#mug" fill="#7753bb"/>
+      <circle cx="-94" cy="55" r="22" fill="#a82046" stroke="white" stroke-width="4"/>
+      <path d="M-105 55h22" stroke="white" stroke-width="5"/>
+    </g>
+    <g transform="translate(808 193)">
+      <use href="#edge"/>
+      <use href="#mug" fill="#008674"/>
+    </g>
+    <g font-size="25">
+      <text x="160" y="368" fill="#006955">Positive point</text>
+      <text x="480" y="368" fill="#a82046">Negative point</text>
+      <text x="800" y="368" fill="#006955">Mug only</text>
+    </g>
+    <text x="480" y="420" font-size="20" fill="#536679">Illustrative example · Dashed outlines mark excluded regions</text>
+  </g>
+</svg>
