@@ -76,7 +76,7 @@
           {% endif %}
         </div>
         {% endif %}
-        <div class="paper-links{% if paper.link_buttons %} paper-links--buttons{% endif %}">
+        <div class="paper-links paper-links--buttons">
           {% for link in paper.links %}
           <a href="{{ link.url | escape }}">{{ link.label | escape }} <span aria-hidden="true">↗</span></a>
           {% endfor %}

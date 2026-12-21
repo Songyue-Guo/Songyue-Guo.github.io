@@ -63,7 +63,7 @@ FQora 元数据来源：HKUST Research Portal，https://researchportal.hkust.edu
 ## 论文信息核对（2026-10-19）
 
 FQora 保留已核实的完整题名和作者顺序，论文入口更新为用户提供的 ACM 页面。
-Less Evidence, Better Answering: Gain-Aware Minimal Evidence Subset Selection for Medical QA 的完整题名由用户于 2026-11-10 确认，保留用户提供的 NeurIPS 2026 官方会议链接。作者顺序已按用户于 2026-11-11 提供的名单更新为 Songyue Guo、Zhao Chen、Caleb Chen Cao、Lei Chen。Project Page 指向 [MEGA 项目主页](https://mega-evidenceqa.github.io/)，Code 和 Data 使用该主页提供的仓库及数据目录链接。设置 `link_buttons: true` 可将论文的 `links` 显示为按钮，首项为主按钮。方法说明来自用户提供的 pipeline 图。
+Less Evidence, Better Answering: Gain-Aware Minimal Evidence Subset Selection for Medical QA 的完整题名由用户于 2026-11-10 确认，保留用户提供的 NeurIPS 2026 官方会议链接。作者顺序已按用户于 2026-11-11 提供的名单更新为 Songyue Guo、Zhao Chen、Caleb Chen Cao、Lei Chen。Project Page 指向 [MEGA 项目主页](https://mega-evidenceqa.github.io/)，Code 和 Data 使用该主页提供的仓库及数据目录链接。所有论文的 `links` 默认显示为按钮，首项为主按钮。方法说明来自用户提供的 pipeline 图。
 
 ## 论文动画缩略图（2026-11-10）
 

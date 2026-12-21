@@ -114,7 +114,6 @@
       "title": "Less Evidence, Better Answering: Gain-Aware Minimal Evidence Subset Selection for Medical QA",
       "authors": "Songyue Guo, Zhao Chen, Caleb Chen Cao, Lei Chen",
       "summary": "A compact evidence set selected for joint utility, guided by a frozen LLM’s hidden-state features.",
-      "link_buttons": true,
       "links": [
         {
           "label": "Project Page",
