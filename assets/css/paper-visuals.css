@@ -2,6 +2,14 @@
 .paper--animated { grid-template-columns: 320px minmax(0, 1fr); align-items: start; }
 .paper--animated .paper-content { display: flex; flex-direction: column; align-self: stretch; min-width: 0; }
 .paper--animated .paper-links { margin-top: auto; padding-top: 16px; }
+.paper-links--buttons { flex-wrap: wrap; gap: 8px; }
+.paper-links--buttons a {
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  padding: 7px 12px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface);
+}
+.paper-links--buttons a:first-child { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.paper-links--buttons a:is(:hover, :focus-visible) { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.paper-links--buttons a::after { display: none; }
 .paper-method { display: grid; grid-template-columns: minmax(0, 1fr) minmax(170px, .72fr); gap: 24px; align-items: center; margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
 .paper-method--text { grid-template-columns: minmax(0, 1fr); }
 .paper-highlights { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }

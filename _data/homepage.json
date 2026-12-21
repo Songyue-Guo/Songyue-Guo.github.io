@@ -114,7 +114,20 @@
       "title": "Less Evidence, Better Answering: Gain-Aware Minimal Evidence Subset Selection for Medical QA",
       "authors": "Songyue Guo, Zhao Chen, Caleb Chen Cao, Lei Chen",
       "summary": "A compact evidence set selected for joint utility, guided by a frozen LLM’s hidden-state features.",
+      "link_buttons": true,
       "links": [
+        {
+          "label": "Project Page",
+          "url": "https://mega-evidenceqa.github.io/"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/mega-evidenceqa/MEGA"
+        },
+        {
+          "label": "Data",
+          "url": "https://github.com/mega-evidenceqa/MEGA/tree/main/data"
+        },
         {
           "label": "Conference",
           "url": "https://neurips.cc/virtual/2026/loc/sydney/poster/152857"

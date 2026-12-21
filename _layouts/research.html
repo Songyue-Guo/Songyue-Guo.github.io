@@ -7,7 +7,7 @@
   <meta name="description" content="{{ site.data.homepage.bio | escape }}">
   <link rel="canonical" href="https://songyue-guo.github.io/">
   <link rel="stylesheet" href="{{ '/assets/css/research.css' | relative_url }}?v=20261019-motion">
-  <link rel="stylesheet" href="{{ '/assets/css/paper-visuals.css' | relative_url }}?v=tarot-sam3-2">
+  <link rel="stylesheet" href="{{ '/assets/css/paper-visuals.css' | relative_url }}?v=mega-resources">
   <script defer src="{{ '/assets/js/research.js' | relative_url }}?v=tarot-sam3"></script>
   <script defer src="{{ '/assets/js/paper-visuals.js' | relative_url }}?v=tarot-sam3"></script>
   <script defer src="{{ '/assets/js/paper-figures.js' | relative_url }}?v=20261127-federated"></script>
@@ -76,7 +76,11 @@
           {% endif %}
         </div>
         {% endif %}
-        <div class="paper-links">{% for link in paper.links %}<a href="{{ link.url | escape }}">{{ link.label | escape }} <span aria-hidden="true">↗</span></a>{% endfor %}</div>
+        <div class="paper-links{% if paper.link_buttons %} paper-links--buttons{% endif %}">
+          {% for link in paper.links %}
+          <a href="{{ link.url | escape }}">{{ link.label | escape }} <span aria-hidden="true">↗</span></a>
+          {% endfor %}
+        </div>
       </div>
     </article>
   {% endfor %}
